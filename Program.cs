@@ -28,9 +28,34 @@
 // foreach(var squad in squads){
 //     Console.WriteLine(squad);
 // }
-Console.Write("enter your name:");
+// Console.Write("enter your name:");
+// string? name=Console.ReadLine();
+// Console.Write("enter your birth year:");
+// int.TryParse(Console.ReadLine(),out int birthYear);
+// //string interpolation
+// Console.WriteLine($"hi{name},you are roughly{2026-birthYear}years old");
+
+var attempt=3;
+start:
+Console.WriteLine("enter your name");
 string? name=Console.ReadLine();
-Console.Write("enter your birth year:");
+if(string.IsNullOrEmpty(name))
+{
+
+attempt --;
+if(attempt == 0){
+    goto attemptCompleted;
+
+}
+else{
+    Console.WriteLine($"YOU HAVE {attempt} attempt remain");
+    }
+    goto start;
+}
+year:
+Console.Write("enter your birth year(yyyy)");
 int.TryParse(Console.ReadLine(),out int birthYear);
-//string interpolation
-Console.WriteLine($"hi{name},you are roughly{2026-birthYear}years old");
+
+Console.WriteLine($"hey {name}, you are roughly {DateTime.Now.Year - birthYear}years old");
+attemptCompleted:
+Console.WriteLine($"your all attempts are over.please try after some time.thank you");
